@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Author</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Famous Quotes Admin</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/addAuthor">New Author</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/addQuote">New Quote</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/authors">All Authors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/quotes">All Quotes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="mb-3">Updating Author</h1>
+
+        <p class="text-muted"><%=authorInfo[0].dob %></p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <form action="/updateAuthor" method="POST">
+                    <input type="hidden" name="authorId" value="<%=authorInfo[0].authorId %>">
+
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="fn" class="form-control" value="<%=authorInfo[0].firstName %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="ln" class="form-control" value="<%=authorInfo[0].lastName %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" name="dob" class="form-control" value="<%=authorInfo[0].ISOdob %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block">Sex</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="sex" value="F"
+                                <% if (authorInfo[0].sex=="F") { %> checked <% } %>>
+                            <label class="form-check-label">Female</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="sex" value="M"
+                                <%=(authorInfo[0].sex=='M')?"checked":""%>>
+                            <label class="form-check-label">Male</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Sex (Select)</label>
+                        <select class="form-select">
+                            <option value="M" <%=(authorInfo[0].sex=='M')?"selected":""%>>Male</option>
+                            <option value="F" <%=(authorInfo[0].sex=='F')?"selected":""%>>Female</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Biography</label>
+                        <textarea rows="5" cols="20" name="bio" class="form-control"><%=authorInfo[0].biography%></textarea>
+                    </div>
+
+                    <button class="btn btn-primary">Update Author</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
